@@ -99,9 +99,6 @@ a{color:inherit;text-decoration:none}
 .ct .stp{border-top:1px solid #444;padding:14px 0;font-size:14px;display:flex;gap:14px}.ct .stp b{color:var(--y)}
 .fm{background:#fff;color:var(--k);padding:26px}
 .fm h3{font-size:17px;padding-bottom:14px;border-bottom:2px solid var(--k);margin-bottom:16px}
-.op{display:flex;align-items:center;gap:14px;border:1px solid #ccc;padding:16px;margin-bottom:10px;cursor:pointer;font-weight:800}
-.op i{font-style:normal;font-size:24px}.op span{display:block;font-size:12px;font-weight:400;color:var(--sub)}
-.op.on{border:2px solid var(--k);background:#fbf1d6}
 .fm .cta{max-width:none;margin-top:8px}
 .loc{padding:90px 0 40px}
 .lc{display:grid;gap:30px;grid-template-columns:1fr 1fr}
@@ -112,8 +109,6 @@ a{color:inherit;text-decoration:none}
 #fcs{margin:0 calc(50% - 50vw)}.sl.wd{flex:0 0 min(88vw,1000px)}.sl.wd .ph{aspect-ratio:16/10}
 footer{background:var(--k);color:#999;padding:34px 0;font-size:12px}
 footer b{color:#fff;font-size:22px;font-weight:900}
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:6px;padding:8px 10px calc(8px + env(safe-area-inset-bottom,0px));background:#fff;border-top:2px solid var(--k)}
-.bar a{flex:1;text-align:center;padding:12px 2px;border:2px solid var(--k);background:var(--y);font-weight:800;font-size:13px}
 .rv{opacity:0;transform:translateY(80px) rotateX(24deg) scale(.92);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1);transform-origin:50% 100%}
 .rv.on{opacity:1;transform:none}
 /* 상단 메뉴바 & 화면 전환 스타일 */
@@ -286,10 +281,11 @@ footer b{color:#fff;font-size:22px;font-weight:900}
   <button class="active" onclick="openTab('home', this)">센터 소개</button>
   <button onclick="openTab('notice', this)">공지사항</button>
   <a class="nav-link" href="https://docs.google.com/forms/d/e/1FAIpQLSdUlGpXwrTjjt54ZvXbl48VsyhoHR_u8dtF1RyMFqxEGaOX-Q/viewform?usp=header">채용공고</a>
+  <a class="ig" href="https://www.instagram.com/nowmade_fitness1/" target="_blank" rel="noopener" aria-label="인스타그램 (새 창)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.3" cy="6.7" r="1.2" fill="currentColor" stroke="none"/></svg><span>인스타그램</span></a>
 </nav>
 
 <div id="view-home" class="page-view active">
-<header class="hd"><b>NOWMADE</b><nav><a href="#prog">상품 선택</a><a href="#loc">오시는 길</a><a class="c" href="#book">상담 신청 →</a></nav></header>
+<header class="hd"><b>NOWMADE</b><nav><a href="#prog">상품 선택</a><a href="#loc">오시는 길</a><a class="c" data-k="naver" href="https://map.naver.com/p/entry/place/1003902083" target="_blank" rel="noopener">상담 신청 →</a></nav></header>
 
 <div class="big"><div class="lg" id="lg"></div><div class="b1"><h1 id="g1">NOW</h1></div><div class="b2"><h1 class="l2" id="g2">MADE</h1></div></div>
 <section class="bk"><div class="w">
@@ -305,20 +301,110 @@ footer b{color:#fff;font-size:22px;font-weight:900}
 <div class="cats"><a href="#prog" data-go="0">헬스<span>500평 헬스장, 넓은 공간 자유롭게</span></a><a href="#prog" data-go="1">PT<span>체계적인 1:1 맞춤 수업</span></a><a href="#prog" data-go="2">나우핏<span>바레,요가,매트 필라테스</span></a></div>
 </div></section>
 
+<!-- ▼▼▼ 차별점 비교 섹션(중량판형) 시작 ▼▼▼ -->
+<style>
+.why{--strip:#e0d4bd;--tx2:#574f44;--edge:#14110d;background:#eee5d4;padding:90px 0;word-break:keep-all;overflow:hidden}
+.why .hd2{text-align:center;margin-bottom:34px}
+.why .hd2 small{font-size:13px;font-weight:800;color:#6e520e}
+.why .hd2 h2{font-size:clamp(28px,6vw,42px);line-height:1.2;letter-spacing:-.03em;margin:8px 0 10px}
+.why .hd2 p{font-size:14px;color:var(--tx2)}
+.why .rv{transform:translateY(30px)}
+.why .rv.on{transform:none}
+.why .stage.rv{opacity:1;transform:none;max-width:860px;margin:0 auto}
+.why table{width:100%;border-collapse:separate;border-spacing:0 20px;table-layout:fixed}
+.why col.c1{width:21%}.why col.c2{width:32%}
+.why th,.why td{padding:17px 14px;text-align:center;vertical-align:middle;line-height:1.45}
+.why thead th{font-size:15px;font-weight:700;color:var(--tx2)}
+.why tbody th,.why thead th:first-child{text-align:left;padding-left:24px}
+.why tbody th{font-size:15px;font-weight:800}
+/* 왼쪽: 바닥에 파인 홈 */
+.why tbody th,.why td.no{background:var(--strip);box-shadow:inset 0 9px 7px -7px rgba(80,62,30,.3),inset 0 -1px 0 rgba(255,255,255,.7)}
+.why tbody th{border-radius:12px}
+.why td.no{border-left:10px solid transparent;background-clip:padding-box;border-radius:22px 0 0 22px/12px 0 0 12px}
+.why td.no{font-size:14px;color:var(--tx2)}
+/* 오른쪽: 홈 위에 얹힌 중량판 */
+.why .me{position:relative;z-index:0;transition:transform .55s cubic-bezier(.3,1.35,.5,1),opacity .3s}
+.why .me:before{content:"";position:absolute;z-index:-1;inset:-6px 0 -2px -14px;border-radius:12px;transition:box-shadow .2s}
+.why td.me{color:#fff;font-size:18px;font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.45)}
+.why td.me:before{background:linear-gradient(178deg,#51473a 0%,#3a332a 45%,#2c2720 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 9px 0 var(--edge),0 18px 20px rgba(40,30,14,.34)}
+.why thead th.me{color:var(--k);font-size:27px;font-weight:900;letter-spacing:-.04em;text-shadow:0 1px 0 rgba(255,255,255,.5)}
+.why thead th.me:before{background:linear-gradient(174deg,#fae29b 0%,var(--y) 50%,#dcb148 100%);box-shadow:inset 0 2px 0 rgba(255,255,255,.65),0 9px 0 #9c741b,0 18px 20px rgba(90,64,10,.3)}
+.why td.me em{font-style:normal;white-space:nowrap;color:var(--y)}
+.why td.me span{display:block;font-size:13px;font-weight:400;color:#d6cebf;margin-top:3px}
+/* 화면에 들어오면 아래 판부터 차례로 쌓임 */
+.why .stage:not(.on) .me{opacity:0;transform:translateY(-60px)}
+.why tr:nth-child(6) td.me{transition-delay:.05s}.why tr:nth-child(5) td.me{transition-delay:.17s}
+.why tr:nth-child(4) td.me{transition-delay:.29s}.why tr:nth-child(3) td.me{transition-delay:.41s}
+.why tr:nth-child(2) td.me{transition-delay:.53s}.why tr:nth-child(1) td.me{transition-delay:.65s}
+.why thead th.me{transition-delay:.8s}
+.why .stage.done .me{transition-delay:0s!important;transition-duration:.2s}
+@media(hover:hover){
+.why tbody tr:hover td.me{transform:translateY(-6px)}
+.why tbody tr:hover td.me:before{box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 0 0 2px var(--y),0 15px 0 var(--edge),0 26px 26px rgba(40,30,14,.36)}
+}
+.why .end{max-width:860px;margin:48px auto 0;display:flex;justify-content:space-between;align-items:center;gap:24px}
+.why .end b{font-size:clamp(20px,4.4vw,28px);line-height:1.35;letter-spacing:-.03em}
+.why .end .cta{flex:0 0 300px;width:auto;border-radius:12px;padding:18px 20px;font-size:15px;background:linear-gradient(174deg,#fae29b,var(--y) 55%,#dfb650);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 7px 0 #9c741b,0 16px 20px rgba(90,64,10,.28);transition:transform .12s,box-shadow .12s}
+.why .end .cta:active{transform:translateY(6px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #9c741b,0 4px 8px rgba(90,64,10,.28)}
+/* 다크 버전 */
+.why.dark{--strip:#2a251e;--tx2:#c9c0b1;background:var(--k);color:#fff;border-top:1px solid #4d4539}
+.why.dark .hd2 small{color:var(--y)}
+.why.dark tbody th,.why.dark td.no{box-shadow:inset 0 10px 8px -7px rgba(0,0,0,.5),inset 0 -1px 0 rgba(255,255,255,.08)}
+.why.dark td.me:before{background:linear-gradient(178deg,#6a5e4d,#51473a 50%,#443b30)}
+@media(max-width:700px){
+.why{padding:70px 0}
+.why table{border-spacing:0 18px}
+.why col.c1{width:20%}.why col.c2{width:27%}
+.why th,.why td{padding:14px 4px}
+.why td.me{padding:14px 2px;font-size:15px}.why td.me span{font-size:12px}
+.why .me:before{left:-2px}
+.why thead th{font-size:13px}.why thead th.me{font-size:21px}
+.why tbody th,.why thead th:first-child{font-size:13px;letter-spacing:-.04em;padding-left:8px;padding-right:0}
+.why td.no{font-size:12.5px;border-left-width:5px;border-radius:15px 0 0 15px/10px 0 0 10px}
+.why .end{display:block;text-align:center;margin-top:34px}.why .end .cta{margin:22px auto 0;width:100%}
+}
+@media(prefers-reduced-motion:reduce){.why .me{transition:none!important}.why .stage:not(.on) .me{opacity:1;transform:none}}
+</style>
+<section class="why" id="why"><div class="w">
+<div class="hd2 rv"><small>나우메이드 철산점</small><h2>왜 나우메이드일까요?</h2><p>등록하기 전에 비교해 보세요.</p></div>
+<div class="stage rv" id="whyStage">
+<table>
+<colgroup><col class="c1"><col class="c2"><col></colgroup>
+<thead><tr><th scope="col">비교</th><th scope="col">일반 헬스장</th><th scope="col" class="me">NOWMADE</th></tr></thead>
+<tbody>
+<tr><th scope="row">공간</th><td class="no">센터마다 규모 차이</td><td class="me">철산동 유일 <em>500평</em><span>B2·B3 두 개 층</span></td></tr>
+<tr><th scope="row">기구</th><td class="no">브랜드 구성 제각각</td><td class="me"><em>싸이벡스·해머스트랭스</em><span>뉴텍 등 유명 기구 보유</span></td></tr>
+<tr><th scope="row">그룹 수업</th><td class="no">별도 등록인 경우 많음</td><td class="me">나우핏 등록 시 <em>헬스 무료</em><span>바레·요가·매트 필라테스</span></td></tr>
+<tr><th scope="row">PT 시작</th><td class="no">상담 위주로 시작</td><td class="me"><em>AI 체형분석</em> 후 시작<span>AI바디닷으로 내 몸부터 확인</span></td></tr>
+<tr><th scope="row">트레이너</th><td class="no">트레이너마다 자격 차이</td><td class="me"><em>전원</em> 전문자격 보유<span>재활교정·다이어트·대회준비</span></td></tr>
+<tr><th scope="row">등록 상담</th><td class="no">체험 없이 등록하기도</td><td class="me"><em>체험 후</em> 편하게 결정<span>무리한 등록 권유 없음</span></td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+<script>
+(function(){
+/* 쌓이는 동작이 끝나면 마우스 반응이 바로 되도록 지연을 없앰 */
+var s=document.getElementById("whyStage"),h=s.querySelector("thead .me");
+h.addEventListener("transitionend",function(){if(s.classList.contains("on"))s.classList.add("done")});
+})();
+</script>
+<!-- ▲▲▲ 차별점 비교 섹션 끝 ▲▲▲ -->
+
 <div class="pick rv"><small>철산동 유일 500평 / 다양한 프로그램 / 철산 PT</small><h2>이번에는 나를 위한 선택.</h2><p>부담 없이 시작하고, 내게 맞는 운동으로 이어가세요.</p></div>
 
 <section class="sh" id="prog"><div class="w">
 <h2 class="rv">어떤 운동으로<br>시작할까요?</h2>
 <div class="tabs rv"><button class="on">헬스</button><button>PT</button><button>나우핏</button></div>
 <div class="pn on rv"><div><h3>나의 시간에 맞춰,<br>가볍게 시작하는 헬스.</h3><p class="d">넓은 웨이트·유산소 존을 자유롭게 이용하세요.</p><div class="img tilt" data-img="p2" style="margin-top:20px; overflow:hidden;"><video autoplay muted loop playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;"><source src="H.mp4" type="video/mp4"></video></div></div>
-<div class="bx"><div class="p">상담<small> 후 안내</small></div><ul><li>헬스 회원권 가격은 상담 시 안내</li><li>철산동 유일 500평 공간</li><li>싸이벡스·해머스트랭스·뉴텍 등 유명 기구 보유</li></ul><a class="cta" href="#book">헬스 상담 신청하기</a></div></div>
+<div class="bx"><div class="p">상담<small> 후 안내</small></div><ul><li>헬스 회원권 가격은 상담 시 안내</li><li>철산동 유일 500평 공간</li><li>싸이벡스·해머스트랭스·뉴텍 등 유명 기구 보유</li></ul><a class="cta" data-k="health" href="https://m.booking.naver.com/booking/13/bizes/948504/items/5208103?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">헬스 상담 신청하기</a></div></div>
 <div class="pn"><div><h3>AI기반 체형분석으로 시작하는<br>내 체형에 맞는 1:1PT.</h3><p class="d">AI바디닷 체형분석기로 내 몸을 확인하고 전문적인 PT를 받아요.</p><div class="img tilt" data-img="p2" style="margin-top:20px; overflow:hidden;"><video autoplay muted loop playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;"><source src="PT.mp4" type="video/mp4"></video></div></div>
-<div class="bx"><div class="p">상담<small> 후 안내</small></div><ul><li>AI바디닷 체형분석 포함</li><li>모든 트레이너 전문자격보유</li><li>1:1 맞춤 프로그램</li></ul><a class="cta" href="#book">PT 상담 신청하기</a></div></div>
+<div class="bx"><div class="p">상담<small> 후 안내</small></div><ul><li>AI바디닷 체형분석 포함</li><li>모든 트레이너 전문자격보유</li><li>1:1 맞춤 프로그램</li></ul><a class="cta" data-k="pt" href="https://m.booking.naver.com/booking/13/bizes/948504/items/7996821?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">PT 상담 신청하기</a></div></div>
 <div class="pn"><div><h3>다향하게 즐기는<br>나우핏 프로그램.</h3><p class="d">바레 · 요가 · 매트 필라테스</p><div class="img tilt" data-img="p2" style="margin-top:20px; overflow:hidden;"><video autoplay muted loop playsinline preload="metadata" style="width:100%; height:100%; object-fit:cover; display:block;"><source src="nowfit.mp4" type="video/mp4"></video></div></div>
-<div class="bx"><div class="p"><small>회당</small>6,000<small>원 부터</small></div><ul><li>등록 시 헬스장 무료 이용가능</li><li>바레 · 요가 · 매트 필라테스</li></ul><a class="cta" href="#book">나우핏 상담 신청하기</a></div></div>
+<div class="bx"><div class="p"><small>회당</small>6,000<small>원 부터</small></div><ul><li>등록 시 헬스장 무료 이용가능</li><li>바레 · 요가 · 매트 필라테스</li></ul><a class="cta" data-k="nowfit" href="https://m.booking.naver.com/booking/13/bizes/948504/items/7135833?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">나우핏 상담 신청하기</a></div></div>
 </div></section>
 
-<div class="yl"><div class="w in"><div class="rv"><div style="font-size:12px;font-weight:800;margin-bottom:8px">부담 없이 체험하고</div><h2>한 번 해보고,<br>결정하세요.</h2><div class="xp"><a class="cta" data-x="0" href="#book">PT 체험 신청하기</a><a class="cta" data-x="2" href="#book">나우핏 체험 신청하기</a></div></div><div class="rv"><div style="background:#262119;color:#fff;padding:28px 26px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18)"><div style="color:#e5b94c;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:8px">TRIAL BENEFIT</div><div style="font-size:20px;font-weight:800;line-height:1.4;margin-bottom:18px">첫 방문 체험, 이런 점이 다릅니다</div><ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14px;line-height:1.5;color:#ece7dc"><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">AI바디닷 체형분석 포함</strong><br>-> 내 몸 상태를 먼저 정확히 확인해요</span></li><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">PT · 나우핏 선택 체험</strong><br>-> 1:1 PT / 바레·요가·매트 필라테스</span></li><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">무리한 등록 권유 없음</strong><br>-> 체험 후 나에게 맞는 플랜만 편하게 안내</span></li></ul><div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#bfb7a8">* 사전 예약제로 운영되며, 방문 시 운동복·수건 무료 제공</div></div></div></div></div>
+<div class="yl"><div class="w in"><div class="rv"><div style="font-size:12px;font-weight:800;margin-bottom:8px">부담 없이 체험하고</div><h2>한 번 해보고,<br>결정하세요.</h2><div class="xp"><a class="cta" data-x="0" data-k="pt" href="https://m.booking.naver.com/booking/13/bizes/948504/items/7996821?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">PT 체험 신청하기</a><a class="cta" data-x="2" data-k="nowfit" href="https://m.booking.naver.com/booking/13/bizes/948504/items/7135833?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">나우핏 체험 신청하기</a></div></div><div class="rv"><div style="background:#262119;color:#fff;padding:28px 26px;border-radius:14px;box-shadow:0 12px 30px rgba(0,0,0,.18)"><div style="color:#e5b94c;font-size:12px;font-weight:800;letter-spacing:.04em;margin-bottom:8px">TRIAL BENEFIT</div><div style="font-size:20px;font-weight:800;line-height:1.4;margin-bottom:18px">첫 방문 체험, 이런 점이 다릅니다</div><ul style="list-style:none;padding:0;margin:0;display:grid;gap:12px;font-size:14px;line-height:1.5;color:#ece7dc"><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">AI바디닷 체형분석 포함</strong><br>-> 내 몸 상태를 먼저 정확히 확인해요</span></li><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">PT · 나우핏 선택 체험</strong><br>-> 1:1 PT / 바레·요가·매트 필라테스</span></li><li style="display:flex;align-items:flex-start;gap:10px"><span style="color:#e5b94c;font-weight:800">✔</span><span><strong style="color:#fff">무리한 등록 권유 없음</strong><br>-> 체험 후 나에게 맞는 플랜만 편하게 안내</span></li></ul><div style="margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.12);font-size:12px;color:#bfb7a8">* 사전 예약제로 운영되며, 방문 시 운동복·수건 무료 제공</div></div></div></div></div>
 <section class="st"><div class="w"><h2 class="rv" style="font-size:clamp(28px,6vw,42px);line-height:1.2;margin-bottom:26px;letter-spacing:-.03em">나의 하루에,<br>운동이 들어올 장소.</h2>
 <div class="row rv"><div class="n">01</div><div><h3>철산동 유일 500평</h3><p>철산역 도보 5분 거리, 넓고 쾌적한 공간에서 붐비지 않게 운동하세요.</p></div></div>
 <div class="row rv"><div class="n">02</div><div><h3>체계적이고, 전문적인 나에게 맞는 1:1 PT</h3><p>AI 바디닷 체형분석기로 내 몸 상태를 확인하고 전문적인 1:1 PT를 받아요.</p></div></div>
@@ -332,22 +418,14 @@ footer b{color:#fff;font-size:22px;font-weight:900}
 
 <section class="ct" id="book"><div class="w in">
 <div class="rv"><div class="eb">상담 신청하기</div><h2>운동의 시작,<br>나에게 맞는 선택으로.</h2>
-<div class="stp"><b>01</b>편한 상담 방법을 선택</div><div class="stp"><b>02</b>매니저와 상품·시간 상담</div><div class="stp"><b>03</b>나에게 맞는 운동 계획으로 시작</div></div>
-<div class="fm rv"><h3>상담 신청</h3><h4>상담 종류</h4><div class="xs" id="xs"><button class="on" data-x="0">헬스</button><button data-x="1">PT</button><button data-x="2">나우핏</button></div><h4>상담 방법</h4>
-<div class="op on" data-k="kakao"><i>💬</i><div>카카오톡 상담<span>가장 빠른 답변</span></div></div>
-<div class="op" data-k="insta"><i>📷</i><div>인스타그램 DM<span>센터 소식·문의</span></div></div>
-<div class="op" data-k="tel"><i>📞</i><div>전화 상담<span>바로 연결</span></div></div>
-<div class="op" data-k="naver"><i>🗓️</i><div>네이버 예약<span>방문 일정 예약</span></div></div>
-<a class="cta" id="go" href="#">선택한 방법으로 상담하기</a></div>
+<div class="stp"><b>01</b>네이버 예약에서 날짜·시간 선택</div><div class="stp"><b>02</b>매니저와 상품·시간 상담</div><div class="stp"><b>03</b>나에게 맞는 운동 계획으로 시작</div></div>
+<div class="fm rv"><h3>상담 신청</h3><h4>상담 종류</h4><div class="xs" id="xs"><button class="on" data-x="0">헬스</button><button data-x="1">PT</button><button data-x="2">나우핏</button></div><a class="cta" id="go" data-k="health" href="https://m.booking.naver.com/booking/13/bizes/948504/items/5208103?theme=place&amp;service-target=map-pc&amp;lang=ko&amp;area=pll&amp;map-search=1" target="_blank" rel="noopener">네이버 예약하기</a></div>
 </div></section>
 
 <section class="loc" id="loc"><div class="w"><div class="lc">
 <div class="rv"><div class="eb" style="color:var(--sub)">오시는 길</div><h2 style="font-size:clamp(28px,6vw,40px);line-height:1.2">일상 가까이,<br>나우메이드 철산점.</h2>
-<dl><dt>주소</dt><dd>경기 광명시 오리로 856 B2층,B3층</dd><dt>상담 전화</dt><dd id="telv">0507-1391-7883</dd></dl>
+<dl><dt>주소</dt><dd>경기 광명시 오리로 856 B2층,B3층</dd><dt>상담·방문</dt><dd>네이버 예약</dd></dl>
 <div class="ln">
-  <a data-k="kakao" href="https://pf.kakao.com/_EYCtn" target="_blank" rel="noopener noreferrer">카카오톡 →</a>
-  <a data-k="insta" href="https://www.instagram.com/nowmade_fitness1/" target="_blank" rel="noopener noreferrer">인스타그램 →</a>
-  <a data-k="tel" href="tel:0507-1391-7883">전화 →</a>
   <a data-k="naver" href="https://map.naver.com/p/entry/place/1003902083?placePath=%2Fticket%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611241948%26locale%3Dko%26svcName%3Dmap_pcv5%26entry%3Dbmp&c=15.00,0,0,0,dh" target="_blank" rel="noopener noreferrer">네이버예약 →</a>
 </div>
 </div>
@@ -360,7 +438,6 @@ footer b{color:#fff;font-size:22px;font-weight:900}
 </div></section>
 
 <footer><div class="w"><b>NOWMADE</b><p style="margin-top:8px">나우메이드 헬스&amp;PT 철산점 · 철산동 유일 500평 · © Nowmade Cheolsan</p></div></footer>
-<nav class="bar"><a data-k="kakao" href="#">카카오톡</a><a data-k="insta" href="#">인스타</a><a data-k="tel" href="#">전화</a><a data-k="naver" href="#">네이버예약</a></nav>
 </div>
 
 <div id="view-notice" class="page-view">
@@ -408,9 +485,138 @@ footer b{color:#fff;font-size:22px;font-weight:900}
     </div>
   </div>
 </div>
+<!-- ▼▼▼ 따라다니는 이벤트 말풍선 + 네이버 예약 바 시작 ▼▼▼ -->
+<style>
+:root{--dock:108px}
+body{padding-bottom:calc(var(--dock) + env(safe-area-inset-bottom,0px))}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:900;margin:0 auto;max-width:1120px;display:flex;align-items:center;gap:22px;min-height:var(--dock);padding:12px 24px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(180deg,rgba(58,51,42,.82),rgba(36,31,25,.88));-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff;border-radius:24px 24px 0 0;box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 -10px 30px rgba(30,24,16,.35);word-break:keep-all}
+.dock ul{flex:1;display:grid;grid-template-columns:repeat(3,1fr);list-style:none;margin:0;padding:0}
+.dock li{text-align:center;padding:2px 10px;line-height:1.35}
+.dock li+li{border-left:1px dashed rgba(255,255,255,.25)}
+.dock li b{display:block;font-size:16px;font-weight:800}
+.dock li span{display:block;font-size:12px;color:#efe9de}
+.dock li strong{display:block;font-size:24px;font-weight:900;letter-spacing:-.03em;color:var(--y);line-height:1.25}
+.dock li strong small{font-size:14px;font-weight:700;color:#fff}
+.dock .nv{flex:0 0 300px;display:flex;align-items:center;justify-content:center;gap:10px;min-height:66px;border-radius:999px;background:linear-gradient(174deg,#fae29b,var(--y) 55%,#dfb650);color:var(--k);font-size:21px;font-weight:900;letter-spacing:-.03em;box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 5px 0 #9c741b,0 12px 18px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s}
+.dock .nv:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 1px 0 #9c741b}
+.dock .nv svg{width:24px;height:24px;flex:none}
+/* 이벤트 말풍선 */
+.evt{position:fixed;right:24px;bottom:calc(var(--dock) + 34px + env(safe-area-inset-bottom,0px));z-index:901;animation:evtin .5s .6s cubic-bezier(.3,1.35,.5,1) both}
+.evt[hidden]{display:none}
+.evt>a{position:relative;display:block;width:214px;padding:18px 18px 16px;border:3px solid var(--y);border-radius:20px;background:#221d17;color:#fff;box-shadow:0 14px 28px rgba(30,24,16,.4);word-break:keep-all}
+.evt>a:before,.evt>a:after{content:"";position:absolute;right:38px;border:solid transparent}
+.evt>a:before{bottom:-23px;border-width:22px 14px 0;border-top-color:var(--y)}
+.evt>a:after{right:42px;bottom:-16px;border-width:17px 10px 0;border-top-color:#221d17}
+.evt i{display:inline-block;font-style:normal;font-size:13px;font-weight:800;background:#d8232a;color:#fff;border-radius:999px;padding:4px 11px}
+.evt b{display:block;font-size:30px;font-weight:900;letter-spacing:-.04em;line-height:1.15;color:var(--y);margin-top:10px}
+.evt strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.03em;line-height:1.3}
+.evt em{display:block;font-style:normal;font-size:13px;color:#efe9de;margin-top:6px}
+.evt button{position:absolute;z-index:1;top:-14px;right:-12px;width:36px;height:36px;border:3px solid #221d17;border-radius:50%;background:var(--y);color:#221d17;font:900 15px/1 sans-serif;cursor:pointer;padding:0}
+.evt button:after{content:"";position:absolute;inset:-6px}
+/* 말풍선 입체 + 스크롤 반응 (--ey: 튀어오른 높이, --el: 0~1 떠오른 정도) */
+.evt{transform:translateY(var(--ey,0px)) scale(calc(1 + var(--el,0)*.08));transform-origin:80% 100%;animation-fill-mode:backwards}
+.evt>a{background:linear-gradient(115deg,transparent 42%,rgba(255,255,255,.24) 50%,transparent 58%) calc(110% - var(--el,0)*120%) 0/260% 100% no-repeat,linear-gradient(172deg,rgba(66,57,46,.82) 0%,rgba(42,36,29,.82) 45%,rgba(26,22,17,.86) 100%);background-clip:padding-box;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);box-shadow:inset 0 2px 0 rgba(255,255,255,.22),inset 0 -8px 14px rgba(0,0,0,.3),0 4px 0 #9c741b,0 8px 0 #7d5b12,0 calc(16px + var(--el,0)*22px) calc(18px + var(--el,0)*16px) rgba(30,24,16,.42)}
+.evt>a:before{filter:drop-shadow(0 4px 0 #7d5b12)}
+.evt>a:after{border-top-color:#1d1813}
+.evt i{box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 3px 0 #8f1015,0 6px 8px rgba(0,0,0,.4);transform:translateY(calc(var(--ey,0px)*.16))}
+.evt b{text-shadow:0 1px 0 #6b4c0e,0 2px 0 #4a3408,0 6px 8px rgba(0,0,0,.6);transform:translateY(calc(var(--ey,0px)*.26))}
+.evt strong{text-shadow:0 2px 3px rgba(0,0,0,.6);transform:translateY(calc(var(--ey,0px)*.12))}
+.evt button{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 4px 0 #7d5b12,0 8px 10px rgba(0,0,0,.35)}
+@keyframes evtin{from{opacity:0;transform:translateY(20px) scale(.8)}}
+.dock a:focus-visible,.evt a:focus-visible,.evt button:focus-visible{outline:3px solid #fff;outline-offset:2px}
+@media(max-width:860px){
+:root{--dock:142px}
+.dock{flex-direction:column;align-items:stretch;justify-content:center;gap:10px;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0}
+.dock ul{flex:none}
+.dock li{padding:0 4px}
+.dock li b{font-size:13px}
+.dock li span{font-size:11px;letter-spacing:-.06em}
+.dock li strong{font-size:17px}
+.dock li strong small{font-size:11px}
+.dock .nv{flex:none;min-height:50px;font-size:18px}
+.evt{right:12px;bottom:calc(var(--dock) + 24px + env(safe-area-inset-bottom,0px))}
+.evt>a{width:124px;padding:10px 11px 9px;border-radius:16px}
+.evt>a:before{right:24px;bottom:-18px;border-width:17px 11px 0}
+.evt>a:after{right:28px;bottom:-11px;border-width:12px 7px 0}
+.evt i{font-size:11px;padding:3px 8px}
+.evt b{font-size:22px;margin-top:5px}
+.evt strong{font-size:16px}
+.evt em{display:none}
+}
+/* 상단 인스타그램 */
+.top-nav .ig{position:absolute;right:20px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border:1px solid rgba(236,199,102,.5);border-radius:999px;color:#ecc766;font-size:14px;font-weight:700;transition:background .2s,color .2s}
+.top-nav .ig svg{width:20px;height:20px;flex:none}
+@media(hover:hover){.top-nav .ig:hover{background:#ecc766;color:#352f27}}
+@media(max-width:860px){
+.top-nav .ig{right:10px;width:42px;height:42px;padding:0;justify-content:center}
+.top-nav .ig span{display:none}
+}
+@media(max-width:560px){
+.top-nav{justify-content:flex-start;gap:2px;padding-left:10px;padding-right:60px}
+.top-nav button,.top-nav a.nav-link{padding:8px 13px;white-space:nowrap}
+}
+/* 하단 버튼 2개 */
+.dock .btns{flex:0 0 440px;display:grid;grid-template-columns:1.25fr 1fr;gap:12px}
+.dock .nv{width:100%}
+.dock .tk{display:flex;align-items:center;justify-content:center;gap:9px;min-height:66px;border-radius:999px;background:linear-gradient(174deg,#1f5a39,#123c25);color:#7dffb2;font-size:20px;font-weight:900;letter-spacing:-.03em;box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 5px 0 #08210f,0 12px 18px rgba(0,0,0,.3);transition:transform .12s,box-shadow .12s}
+.dock .tk:active{transform:translateY(4px);box-shadow:inset 0 2px 0 rgba(255,255,255,.2),0 1px 0 #08210f}
+.dock .tk svg{width:23px;height:23px;flex:none}
+.dock li strong{white-space:nowrap}
+@media(min-width:861px) and (max-width:1100px){.dock{gap:14px;padding-left:16px;padding-right:16px}.dock li{padding:2px 6px}.dock li strong{font-size:20px}.dock .btns{flex-basis:350px;gap:10px}.dock .nv,.dock .tk{font-size:17px;gap:7px}}
+/* 말풍선 선착순 */
+.evt .lim{display:inline-block;margin-top:8px;padding:3px 10px;border:1px solid #ff8f86;border-radius:999px;background:rgba(216,35,42,.28);color:#ffc9c4;font-size:14px;font-weight:800}
+@media(max-width:860px){
+.dock .btns{flex:none;gap:8px}
+.dock .nv,.dock .tk{min-height:50px;font-size:16px;gap:7px}
+.dock .nv svg,.dock .tk svg{width:20px;height:20px}
+.evt .lim{margin-top:5px;padding:2px 8px;font-size:12px}
+}
+@media(prefers-reduced-motion:reduce){.evt{animation:none}}
+</style>
+<aside class="evt" id="evt" aria-label="1주년 이벤트">
+<button type="button" aria-label="이벤트 닫기" onclick="document.getElementById('evt').hidden=true">✕</button>
+<a data-k="naver" href="https://map.naver.com/p/entry/place/1003902083" target="_blank" rel="noopener"><i>1주년 이벤트</i><b>6+4개월</b><strong>월 2만원대</strong><span class="lim">선착순 50명</span><em>네이버로 예약하기 →</em></a>
+</aside>
+<nav class="dock" aria-label="네이버 예약·톡톡">
+<ul>
+<li><b>헬스</b><span>회원권 6+4개월</span><strong><small>월</small> 2만원대</strong></li>
+<li><b>PT</b><span>AI 체형분석 포함</span><strong>1:1 <small>맞춤</small></strong></li>
+<li><b>나우핏</b><span>그룹 수업 3종</span><strong><small>회당</small> 6,000원~</strong></li>
+</ul>
+<div class="btns"><a class="nv" data-k="naver" href="https://map.naver.com/p/entry/place/1003902083" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M9 15l2 2 4-4"/></svg>네이버 예약</a>
+<a class="tk" data-k="talk" href="https://talk.naver.com/ct/wxy7215" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M4 4h16a1.5 1.5 0 0 1 1.5 1.5v10A1.5 1.5 0 0 1 20 17h-8l-5 4v-4H4a1.5 1.5 0 0 1-1.5-1.5v-10A1.5 1.5 0 0 1 4 4z"/></svg>네이버 톡톡</a></div>
+</nav>
 <script>
-// ▼ 연결 주소·전화번호
-var LINKS={kakao:"https://pf.kakao.com/_EYCtn",insta:"https://www.instagram.com/nowmade_fitness1/",tel:"tel:0507-1391-7883",naver:"https://map.naver.com/p/entry/place/1003902083?placePath=%2Fticket%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611241948%26locale%3Dko%26svcName%3Dmap_pcv5%26entry%3Dbmp&c=15.00,0,0,0,dh"};
+(function(){
+/* 스크롤하면 말풍선이 튀어올랐다가 스프링처럼 제자리로 돌아옴 */
+var e=document.getElementById("evt");
+if(!e||matchMedia("(prefers-reduced-motion:reduce)").matches)return;
+var last=scrollY,pos=0,vel=0,lift=0,on=false,t0=0;
+function frame(t){
+var dt=Math.min((t-t0)/1000,.032);t0=t;
+for(var i=0;i<4;i++){var h=dt/4;vel+=(-170*pos-9*vel)*h;pos+=vel*h;if(pos<-34){pos=-34;vel=0}if(pos>8){pos=8;vel*=-.35}}
+lift+=(Math.min(1,Math.max(0,-pos)/26)-lift)*Math.min(1,dt*14);
+if(Math.abs(pos)<.15&&Math.abs(vel)<2&&lift<.01){pos=vel=lift=0;on=false}
+e.style.setProperty("--ey",pos.toFixed(2)+"px");e.style.setProperty("--el",lift.toFixed(3));
+if(on)requestAnimationFrame(frame)}
+addEventListener("scroll",function(){
+var d=Math.min(90,Math.abs(scrollY-last));last=scrollY;
+vel=Math.max(-520,vel-d*5);
+if(!on){on=true;t0=performance.now();requestAnimationFrame(frame)}
+},{passive:true});
+})();
+</script>
+<!-- ▲▲▲ 따라다니는 이벤트 말풍선 + 네이버 예약 바 끝 ▲▲▲ -->
+<script>
+// ▼ 네이버 예약 주소
+var LINKS={naver:"https://map.naver.com/p/entry/place/1003902083?placePath=%2Fticket%3Ffrom%3Dmap%26fromPanelNum%3D1%26additionalHeight%3D76%26timestamp%3D202611241948%26locale%3Dko%26svcName%3Dmap_pcv5%26entry%3Dbmp&c=15.00,0,0,0,dh",
+// ▼ 네이버 톡톡 주소: 아래 따옴표 안에 https://talk.naver.com/... 를 넣으세요 (비어 있으면 네이버 플레이스로 연결)
+talk:"https://talk.naver.com/ct/wxy7215",
+// ▼ 상품별 네이버 예약 주소
+health:"https://m.booking.naver.com/booking/13/bizes/948504/items/5208103?theme=place&service-target=map-pc&lang=ko&area=pll&map-search=1",
+pt:"https://m.booking.naver.com/booking/13/bizes/948504/items/7996821?theme=place&service-target=map-pc&lang=ko&area=pll&map-search=1",
+nowfit:"https://m.booking.naver.com/booking/13/bizes/948504/items/7135833?theme=place&service-target=map-pc&lang=ko&area=pll&map-search=1"};
+if(!LINKS.talk)LINKS.talk=LINKS.naver;
 // ▼ 사진 (주소 또는 이미지 데이터를 넣으면 표시됩니다)
 var IMG={hero:"",p0:"",p1:"",p2:"",exp:"",foot:""};
 // ▼ 하단 시설 사진 9장
@@ -436,10 +642,7 @@ var TR=[
   {name:"오현석 트레이너",role:"기능성 운동 · 퍼포먼스",photo:"trainer4.jpg"},
   {name:"김예찬 트레이너",role:"대회준비 · 다이어트",photo:"trainer5.jpg"},];
 function $(s){return document.querySelectorAll(s)}
-document.querySelectorAll("[data-k]").forEach(function(a){if(a.tagName==="A"){a.href=LINKS[a.dataset.k];if(a.dataset.k!=="tel"){a.target="_blank";a.rel="noopener"}}});
-var sel="kakao";
-$(".op").forEach(function(o){o.onclick=function(){$(".op").forEach(function(x){x.classList.remove("on")});o.classList.add("on");sel=o.dataset.k;var g=document.getElementById("go");g.href=LINKS[sel];if(sel!=="tel"){g.target="_blank";g.rel="noopener"}else g.removeAttribute("target")}});
-var g=document.getElementById("go");g.href=LINKS.kakao;g.target="_blank";g.rel="noopener";
+document.querySelectorAll("[data-k]").forEach(function(a){if(a.tagName==="A"){a.href=LINKS[a.dataset.k];a.target="_blank";a.rel="noopener"}});
 document.querySelectorAll("[data-img]").forEach(function(e){var u=IMG[e.dataset.img];if(u){e.style.backgroundImage="url("+u+")";e.textContent=""}});
 
 var ck=document.getElementById("ctk"),cs=document.getElementById("cs"),dt=document.getElementById("dts"),ci=0,tk="",dd="";
@@ -479,7 +682,7 @@ cs.addEventListener("pointerup",function(e){if(sx===null)return;var v=e.clientX-
 cs.addEventListener("pointercancel",function(){sx=null});
 addEventListener("resize",function(){go(ci)});addEventListener("load",function(){go(ci)});go(0)})();
 var CAT=["헬스","PT","나우핏"],gob=document.getElementById("go");
-function setCat(n){document.querySelectorAll("#xs button").forEach(function(b,i){b.classList.toggle("on",i===n)});gob.firstChild.nodeValue=CAT[n]+" 상담 · 선택한 방법으로 연결"}
+function setCat(n){document.querySelectorAll("#xs button").forEach(function(b,i){b.classList.toggle("on",i===n)});gob.href=LINKS[["health","pt","nowfit"][n]];gob.firstChild.nodeValue=CAT[n]+" 상담 · 네이버 예약하기"}
 document.querySelectorAll("#xs button").forEach(function(b){b.onclick=function(){setCat(+b.dataset.x)}});
 document.querySelectorAll(".xp a").forEach(function(a){a.addEventListener("click",function(){setCat(+a.dataset.x)})});setCat(0);
 function openTab(tabName, btn) {
