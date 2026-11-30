@@ -275,8 +275,34 @@ footer b{color:#fff;font-size:22px;font-weight:900}
   color: #ecc766;
 }
 </style>
+<!-- Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-TXZEX6HGK2"></script>
+<script>
+window.dataLayer=window.dataLayer||[];
+function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','G-TXZEX6HGK2');
+</script>
+<!-- End Google Analytics -->
+<!-- Meta Pixel Code -->
+<script>
+!function(f,b,e,v,n,t,s)
+{if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+n.queue=[];t=b.createElement(e);t.async=!0;
+t.src=v;s=b.getElementsByTagName(e)[0];
+s.parentNode.insertBefore(t,s)}(window, document,'script',
+'https://connect.facebook.net/en_US/fbevents.js');
+fbq('init', '1477083103763476');
+fbq('track', 'PageView');
+</script>
+<!-- End Meta Pixel Code -->
 </head>
 <body>
+<noscript><img height="1" width="1" style="display:none" alt=""
+src="https://www.facebook.com/tr?id=1477083103763476&ev=PageView&noscript=1"
+/></noscript>
 <nav class="top-nav">
   <button class="active" onclick="openTab('home', this)">센터 소개</button>
   <button onclick="openTab('notice', this)">공지사항</button>
@@ -697,6 +723,22 @@ function openTab(tabName, btn) {
   btn.classList.add('active');
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
+</script>
+<script>
+// ▼ 클릭 측정: 네이버 예약·플레이스 = Schedule(메타)/naver_booking_click(구글), 톡톡 = Contact(메타)/naver_talk_click(구글)
+document.addEventListener("click",function(e){
+var a=e.target.closest&&e.target.closest("a[data-k]");
+if(!a)return;
+var k=a.dataset.k,p="본문";
+if(a.id==="go"){k=(a.href.match(/items\/(\d+)/)||[])[1];k={5208103:"health",7996821:"pt",7135833:"nowfit"}[k];p="하단 상담 신청"}
+else if(a.closest(".evt"))p="이벤트 말풍선";
+else if(a.closest(".dock"))p="하단 고정 바";
+else if(a.closest(".hd"))p="상단 메뉴";
+else if(a.closest(".xp"))p="체험";
+var n=({health:"헬스",pt:"PT",nowfit:"나우핏",talk:"네이버 톡톡",naver:"네이버 플레이스"})[k],talk=k==="talk";
+if(typeof fbq==="function")fbq("track",talk?"Contact":"Schedule",{content_name:n,content_category:p});
+if(typeof gtag==="function")gtag("event",talk?"naver_talk_click":"naver_booking_click",{product:n,position:p,transport_type:"beacon"});
+});
 </script>
 </body>
 </html>
